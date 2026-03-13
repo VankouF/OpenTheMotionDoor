@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Textual Decomposition Then Sub-motion-space Scattering for Open-Vocabulary Motion Generation</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        
+        <div class="column has-text-centered">
+          <div class="hero-logo">
+            <!-- insert logo here and set shrunk size -->
+              <h1 class="title is-1 publication-title">
+                Open the Motion Door: Atomic Motion Decomposition and Recomposition for Open-Vocabulary Motion Generation
+              </h1>
+          </div>
+          
+          <!-- <div class="is-size-3 publication-authors">
+            UnderReview
+          </div> -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="">Ke Fan</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="">Jiangning Zhang</a><sup>2,3</sup>,</span>
+            <span class="author-block">
+              <a href="">Ran Yi</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="">Jingyu Gong</a><sup>4</sup>,
+            </span>
+            <span class="author-block">
+              <a href="">Yabiao Wang</a><sup>2,3</sup>,
+            </span>
+            <span class="author-block">
+              <a href="">Yating Wang</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="">Xin Tan</a><sup>4,5</sup>,
+            </span>
+            <span class="author-block">
+              <a href="">Chengjie Wang</a><sup>1,2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="">Lizhuang Ma</a><sup>1,4,6</sup>,
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Shanghai Jiao Tong University<sup>1</sup>, Zhejiang University<sup>2</sup>, Tencent Youtu Lab<sup>3</sup>, East China Normal University<sup>4</sup>, Shanghai AI Laboratory<sup>5</sup>, MoE Key Lab of Artificial Intelligence, SJTU<sup>6</sup>, </span>
+            <!-- <span class="author-block"><sup>2</sup>Google Research</span> -->
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+              <!-- Dataset Link. -->
+              <!-- <span class="link-block">
+                <a href="" target="_blank"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="fas fa-database"></i>
+                </span>
+                <span>Data(Coming Soon)</span>
+                </a>
+              </span> -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    
+        <!-- <center><h2 class="title is-3">Abstract</h2></center> -->
+    
+    <div class="hero-body has-text-centered">
+        <!-- <video poster="" id="tree" autoplay controls muted loop playsinline height="100%">
+          <source src="./static/video/demo_teaser.mp4" type="video/mp4">
+        </video> -->
+      <div class="hero-body has-text-centered">
+          <img src = "./static/images/teaser.png" height="80%"></img><br>
+      </div>
+
+    <p>
+      Text-to-motion generation is a fundamental task in computer vision, aiming to synthesize 3D human motion sequences from natural language descriptions. However, due to the limited scale and diversity of existing datasets, models trained to directly map raw text to motion often struggle to generalize to out-of-domain textual inputs. We observe that although high-level motion semantics vary widely, many motions share a common set of underlying atomic motions—that is, simple, reusable body-part movements. Building on this insight, we introduce an Atomic Motion Decomposition and Recomposition framework for open-vocabulary text-to-motion generation. Our approach consists of two key components: a Textual Decomposition module that parses out-of-domain descriptions into atomic motion units, and an Atomic Recomposition module that integrates these units to produce the final motion sequence. Our model achieves a competitive performance on the in-domain HumanML3D dataset, and extensive experiments on two out-of-domain datasets (IDEA400 and Mixamo) demonstrate that our method substantially outperforms state-of-the-art approaches in open-vocabulary motion generation.
+    </p>
+    <br>
+    <!-- <div id="video-container">
+      <video id="video" muted controls playsinline>
+        <source src="./static/video/demo.mp4" type="video/mp4">
+      </video>
+      <span style="font-size:12px">* This video contains audio.</span>
+    </div> -->
+    
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <center><h2 class="title is-3">Qualitative Results</h2></center><br>
+    <!-- <h3 class="title is-4">Reaction Generation</h2>
+      <p>
+        <b>We can fix the first motion as condition and generate different motion reactions under various text.</b>
+      </p>
+    <br> -->
+    <div class="columns is-centered">
+      <div class="column">
+        <div id="video-container">
+          <center><p>"Capoeira Groundwork"</p></center>
+          <center><p><br /></p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i3-Capoeira Groundwork.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Doing The Chicken Dance""</p></center>
+          <center><p><br /></p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i5-Doing The Chicken Dance.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Circle Crunch On Floor""</p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="push" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i6-Circle Crunch On Floor.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div id="video-container">
+          <center><p>"Climbing A Rope With Hands"
+            "</p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i7-Climbing A Rope With Hands.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <center><p>"Crawling Forward"</p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i8-Crawling Forward.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Looking Over Object With Bow"</p></center>
+          <video poster="" id="warmup" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i9-Looking Over Object With Bow.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Crouched Against Wall To Crouch Walk"</p></center>
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i10-Crouched Against Wall To Crouch Walk.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div id="video-container">
+          <center><p>"Crying And Rubbing Eyes"</p></center>
+          <center><p><br /></p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i11-Crying And Rubbing Eyes.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <center><p>"Shot To The Chest And Backwards"</p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i12-Shot To The Chest And Backwards.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Death Hit From The Back Falling On One Knee"</p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="warmup" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i13-Death Hit From The Back Falling On One Knee.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Emerging Right From Cover To Aimed Rifle Walk"</p></center>
+          <center><p><br /></p></center>
+          <!-- <center><p><br /></p></center> -->
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i15-Emerging Right From Cover To Aimed Rifle Walk.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div id="video-container">
+          <center><p>"Receiving A Football While Getting Tackled To The Ground"
+            "</p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i16-Receiving A Football While Getting Tackled To The Ground.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <center><p>"Kneeling In Prayer"</p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i17-Kneeling In Prayer.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Dying From A Prone Position"</p></center>
+          <video poster="" id="warmup" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i18-Dying From A Prone Position.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Sitting On A Toilet"</p></center>
+          <center><p><br /></p></center>
+          <!-- <center><p><br /></p></center> -->
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i19-Sitting On A Toilet.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div id="video-container">
+          <center><p>"Inspecting Upwards With Torch"
+            "</p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i20-Inspecting Upwards With Torch.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <center><p>"Running  Jump To Standing Idle"</p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i21-Running  Jump To Standing Idle.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Stumbling Over Crate"</p></center>
+          <center><p><br /></p></center>
+          <center><p><br /></p></center>
+          <video poster="" id="warmup" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i22-Stumbling Over Crate.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <center><p>"Zombie Crawling Forward"</p></center>
+          <center><p><br /></p></center>
+          <center><p><br /></p></center>
+          <!-- <center><p><br /></p></center> -->
+          <video poster="" id="standing" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i23-Zombie Crawling Forward.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div id="video-container">
+          <center><p>"Lifting Objects Over Head And Walking At The Same Time"
+            "</p></center>
+          <video id="video" autoplay controls muted loop playsinline height="40%">
+              <source src="./static/video/qualitative/i24-Lifting Objects Over Head And Walking At The Same Time.mp4#t=0.01"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    <center><h2 class="title is-3">Comparisons</h2></center><br>
+    <div class="content has-text-justified">
+      <p>
+        <b>We compare against Intergen for two person motion generation. The synthesized motion by our proposed method are more consistent with the description.</p></b> <br>
+      </p>
+      <div class="content has-text-centered">
+        <video id="replay-video"
+               controls
+               muted
+               preload
+               playsinline
+               width="100%">
+          <source src="./static/video/comparison/comparison.mp4#t=0.01"
+                  type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+   -->
+</section>
+
+<section class="section is-light is-small">
+  <div class="container is-max-desktop">
+    <center><h2 class="title is-3">Approach Overview</h2></center>
+    <div class="hero-body">
+      <a href="./static/images/model.png"><img src = "./static/images/model.png" height="100%"></img></href></a><br>
+    </div>
+  </div>
+    <!--/ Abstract. -->
+
+</section>
+
+<footer class="footer">
+  <div class="columns is-centered">
+    <div class="column is-8">
+      <div class="content">
+        <p>
+          This website is licensed under a <a rel="license"
+          href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+        Commons Attribution-ShareAlike 4.0 International License</a>.
+      </p>
+      <p>
+        Website source code based on the <a href="https://nerfies.github.io/"> Nerfies</a> project page. If you want to reuse their <a
+        href="https://github.com/nerfies/nerfies.github.io">source code</a>, please credit them appropriately.
+      </p>
+    </div>
+  </div>
+</div>
+</div>
+</footer>
+
+<script>
+      var videoContainer = document.getElementById('video-container');
+      var video = document.getElementById('video');
+
+      var videoOffset = videoContainer.offsetTop;
+
+      window.addEventListener('scroll', function() {
+        var scrollPosition = window.scrollY || window.pageYOffset;
+
+        if (scrollPosition >= videoOffset) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    </script>
+
+</body>
+</html>
